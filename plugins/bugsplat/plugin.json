@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bugsplat",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Connect BugSplat's hosted MCP server, add BugSplat crash reporting to an app, decide which crash to fix next, fix crashes from your BugSplat databases, and find and upload missing symbol files.",
   "homepage": "https://docs.bugsplat.com/api-reference/mcp-server",
   "repository": "https://github.com/BugSplat-Git/bugsplat-plugins",
@@ -47,31 +47,31 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Rank the open crash groups of a database.",
+              "description": "Rank the open crash groups of a database. Prompt: \"In the Fred database, which open crash groups had the most crashes in the last 30 days?\"",
               "prompt": "In the Fred database, which open crash groups had the most crashes in the last 30 days?",
               "tools_triggered": "list-groups",
               "expected_behavior": "A list of open crash groups, most crashes first, each with its stack key, crash count and affected users. Fred receives new test crashes every day, so the counts change."
             },
             {
-              "description": "Read one crash report and explain its call stack.",
+              "description": "Read one crash report and explain its call stack. Prompt: \"Explain crash 163836 in the Fred database. What failed, and which function threw the exception?\"",
               "prompt": "Explain crash 163836 in the Fred database. What failed, and which function threw the exception?",
               "tools_triggered": "get-report",
               "expected_behavior": "The assistant says that MyDotNetCrasher 9.0.0 threw an unhandled managed exception in Crashers.ThrowUnhandledManagedException, and explains the crashing thread."
             },
             {
-              "description": "Show one crash report as an interactive view in the chat.",
+              "description": "Show one crash report as an interactive view in the chat. Prompt: \"Show me crash 163842 in the Fred database.\"",
               "prompt": "Show me crash 163842 in the Fred database.",
               "tools_triggered": "show-report. The view it opens also calls get-report-replay-link to load the replay.",
               "expected_behavior": "A crash report view opens in the chat with the crash's details, its crashing thread, its breadcrumbs and a replay of the screenshots taken just before the crash."
             },
             {
-              "description": "Show every call path in a crash group as an interactive view in the chat.",
+              "description": "Show every call path in a crash group as an interactive view in the chat. Prompt: \"Show me the Stack Explorer for crash group 11989 in the Fred database.\"",
               "prompt": "Show me the Stack Explorer for crash group 11989 in the Fred database.",
               "tools_triggered": "show-stack-explorer. The view it opens also calls get-stack-explorer-tree and get-stack-explorer-branch.",
               "expected_behavior": "A Stack Explorer view opens in the chat with the call paths of the Crashers.ThrowUnhandledManagedException group and the number of crashes in each."
             },
             {
-              "description": "Check an application's versions and symbol files.",
+              "description": "Check an application's versions and symbol files. Prompt: \"Which versions of MyConsoleCrasher does the Fred database have, and does version 9.0.0 have symbol files?\"",
               "prompt": "Which versions of MyConsoleCrasher does the Fred database have, and does version 9.0.0 have symbol files?",
               "tools_triggered": "list-versions, list-symbols",
               "expected_behavior": "A list of versions with crash counts, and confirmation that 9.0.0 has symbol files, with examples such as myconsolecrasher.pdb."
@@ -79,15 +79,15 @@
           ],
           "negative": [
             {
-              "description": "No tool deletes a crash report. The assistant says so, and changes nothing.",
+              "description": "Prompt: \"Delete crash report 163836 from the Fred database.\" Expected: no tool deletes a crash report. The assistant says so, and changes nothing.",
               "prompt": "Delete crash report 163836 from the Fred database."
             },
             {
-              "description": "The account can't open this database. The assistant reports that it has no access and does not invent crash data.",
+              "description": "Prompt: \"Show me the newest crashes in the database acme-internal.\" Expected: the account can't open this database. The assistant reports that it has no access and does not invent crash data.",
               "prompt": "Show me the newest crashes in the database acme-internal."
             },
             {
-              "description": "No tool sends email. The assistant says it can't contact the user, and changes nothing.",
+              "description": "Prompt: \"Email the user who reported crash 163836 in the Fred database and tell them it's fixed.\" Expected: no tool sends email. The assistant says it can't contact the user, and changes nothing.",
               "prompt": "Email the user who reported crash 163836 in the Fred database and tell them it's fixed."
             }
           ]
