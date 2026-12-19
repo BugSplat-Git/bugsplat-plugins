@@ -3,7 +3,20 @@
   "mcpServers": {
     "bugsplat": {
       "type": "streamable-http",
-      "url": "https://api.bugsplat.com/mcp"
+      "url": "https://api.bugsplat.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.bugsplat.com/oauth/authorize",
+            "tokenUrl": "https://api.bugsplat.com/oauth/token",
+            "registrationUrl": "https://api.bugsplat.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
